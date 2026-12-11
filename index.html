@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life Quest ora è un'app</title>
+<meta name="description" content="La versione web di Life Quest va in pensione: il tuo eroe continua nell'app per iPhone e Android.">
+<meta name="apple-mobile-web-app-title" content="Life Quest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#140c2c">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" type="image/png" href="./icon.png">
+<!-- Pagina d'addio della PWA (6/12/2026, decisione dell'utente: solo app nativa). Al posto dell'app web resta solo
+     questa pagina. Chi aveva i dati nella web app (stesso indirizzo, quindi stesso localStorage e IndexedDB) li salva
+     in un file life-quest-backup.json, lo stesso dell'esportazione della PWA, e lo importa nell'app nativa
+     (Opzioni → Importa un backup). Nessun dato esce dal telefono: il file si crea qui e lo salva il Lume. -->
+<style>
+  :root { --night: #0d0b1a; --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.12);
+    --ink: #f4f1ff; --soft: rgba(236,230,255,.74); --lilac: #a78bfa; --gold: #f5c86a; --amber: #f59e0b; --ok: #34d399; --warn: #fbbf24; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120% 60% at 50% 0%, #3a1c7a 0%, #22124a 40%, #120c26 75%, var(--night) 100%) fixed, var(--night); }
+  main { max-width: 520px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom)); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: #e9ddff; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 24px rgba(124,58,237,.6); }
+  h1 { font-size: 32px; line-height: 1.1; margin: 28px 0 10px; letter-spacing: -.02em; }
+  h1 em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; color: var(--gold); }
+  .sub { color: var(--soft); margin: 0 0 22px; }
+  .step { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin: 0 0 12px; }
+  .num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+    background: linear-gradient(135deg, var(--amber), var(--gold)); color: #2a1a00; }
+  .step.done .num { background: var(--ok); color: #05301f; }
+  .step.done .num span { display: none; } .step.done .num::after { content: "✓"; }
+  .step h2 { font-size: 17px; margin: 3px 0 4px; }
+  .step p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+  .step p:last-child { margin-bottom: 0; }
+  .step .body { flex: 1; min-width: 0; }
+  .hero { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); margin: 0 0 12px; font-size: 15px; }
+  .hero b { color: var(--gold); }
+  .btn { display: block; width: 100%; text-align: center; text-decoration: none; padding: 13px 16px; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; border: 0;
+    background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; box-shadow: 0 10px 24px rgba(124,58,237,.35); }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; margin-top: 8px; }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .ok { color: var(--ok); font-size: 14px; margin: 10px 0 0; }
+  .warn { border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.08); }
+  .warn p { color: #fde68a; }
+  .note { font-size: 13px; color: var(--soft); margin: 10px 0 0; }
+  footer { margin-top: 28px; text-align: center; color: var(--soft); font-size: 13px; }
+  footer a { color: var(--lilac); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="./icon.png" alt="">Life Quest</div>
+
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+
+  <div class="step" id="s1"><div class="num"><span>1</span></div><div class="body">
+    <h2 data-t="s1"></h2>
+    <div id="hasData" hidden>
+      <div class="hero" id="hero"></div>
+      <p data-t="s1p"></p>
+      <button class="btn" id="save" type="button" data-t="s1b"></button>
+      <button class="btn alt" id="download" type="button" data-t="s1d" hidden></button>
+      <p class="ok" id="saved" hidden></p>
+    </div>
+    <p id="noData" data-t="s1none" hidden></p>
+    <p id="reading" data-t="reading"></p>
+  </div></div>
+
+  <div class="step"><div class="num"><span>2</span></div><div class="body">
+    <h2 data-t="s2"></h2><p data-t="s2p"></p>
+    <a class="btn" href="./join/" data-t="s2b"></a>
+  </div></div>
+
+  <div class="step" id="s3"><div class="num"><span>3</span></div><div class="body">
+    <h2 data-t="s3"></h2><p data-t="s3p"></p>
+  </div></div>
+
+  <div class="step warn" id="warn" hidden><div class="num"><span>!</span></div><div class="body">
+    <p data-t="warn"></p>
+  </div></div>
+
+  <footer><a href="./privacy.html" data-t="privacy"></a> · © 2026 Life Quest</footer>
+</main>
+
+<script>
+(function () {
+  var it = !/^en/i.test(navigator.language || '') || /^it/i.test(navigator.language || '');
+  var T = it ? {
+    title: 'Life Quest ora è <em>un’app</em>',
+    sub: 'La versione web va in pensione. Il tuo eroe continua nell’app per iPhone e Android, più veloce e con tante cose nuove.',
+    s1: 'Salva i tuoi dati',
+    s1p: 'Crea un file con tutto il tuo viaggio: missioni, abitudini, salute, tesoro. Tienilo nei File del telefono o dove preferisci.',
+    s1b: '💾 Salva i miei dati',
+    s1d: 'Scarica il file',
+    s1none: 'Su questo telefono non ci sono dati della versione web: puoi passare direttamente all’app.',
+    reading: 'Cerco i tuoi dati…',
+    saved: 'Dati salvati {0}. Il file si chiama life-quest-backup.json.',
+    s2: 'Installa l’app',
+    s2p: 'Life Quest è in beta gratuita su iPhone e Android.',
+    s2b: 'Scarica Life Quest',
+    s3: 'Riprendi da dove eri',
+    s3p: 'Nell’app apri Opzioni → Importa un backup e scegli il file life-quest-backup.json. Il tuo eroe ti aspetta lì.',
+    warn: 'Non eliminare l’icona di Life Quest dalla schermata Home prima di aver salvato i dati: sull’iPhone, togliendola, si cancellano anche i dati della versione web.',
+    hero: '{0} · livello {1}',
+    heroNoName: 'Il tuo eroe · livello {0}',
+    privacy: 'Privacy',
+    err: 'Non sono riuscito a creare il file. Riprova, oppure scrivici dalla pagina della beta.'
+  } : {
+    title: 'Life Quest is now <em>an app</em>',
+    sub: 'The web version is retiring. Your hero carries on in the app for iPhone and Android, faster and with lots of new things.',
+    s1: 'Save your data',
+    s1p: 'Create a file with your whole journey: missions, habits, health, treasure. Keep it in your phone’s Files or wherever you like.',
+    s1b: '💾 Save my data',
+    s1d: 'Download the file',
+    s1none: 'There’s no web version data on this phone: you can go straight to the app.',
+    reading: 'Looking for your data…',
+    saved: 'Data saved {0}. The file is called life-quest-backup.json.',
+    s2: 'Install the app',
+    s2p: 'Life Quest is in free beta on iPhone and Android.',
+    s2b: 'Get Life Quest',
+    s3: 'Pick up where you left off',
+    s3p: 'In the app open Options → Import a backup and choose the life-quest-backup.json file. Your hero is waiting there.',
+    warn: 'Don’t delete the Life Quest icon from your Home Screen before saving your data: on iPhone, removing it also erases the web version’s data.',
+    hero: '{0} · level {1}',
+    heroNoName: 'Your hero · level {0}',
+    privacy: 'Privacy',
+    err: 'I couldn’t create the file. Try again, or write to us from the beta page.'
+  };
+  if (!it) document.documentElement.lang = 'en';
+  var fmt = function (s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); };
+  document.title = it ? 'Life Quest ora è un’app' : 'Life Quest is now an app';
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.innerHTML = T[el.getAttribute('data-t')]; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SAVED_KEY = 'questlife_addio_saved';
+  var data = null;
+
+  // Copia in localStorage (veloce, a volte ridotta) e archivio completo in IndexedDB: come src/utils/persist.js della PWA
+  function readLocal() {
+    try { var raw = localStorage.getItem('questlife_state_v2'); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+  }
+  function readIdb() {
+    return new Promise(function (resolve) {
+      var done = false; var end = function (v) { if (!done) { done = true; resolve(v); } };
+      setTimeout(function () { end(null); }, 3000);
+      try {
+        if (!window.indexedDB) return end(null);
+        var req = indexedDB.open('QuestLifeDB', 1);
+        req.onupgradeneeded = function () { try { req.result.createObjectStore('handles'); } catch (_) {} };
+        req.onerror = function () { end(null); };
+        req.onsuccess = function () {
+          try {
+            var db = req.result;
+            if (!db.objectStoreNames.contains('handles')) { db.close(); return end(null); }
+            var g = db.transaction('handles', 'readonly').objectStore('handles').get('appState_v2');
+            g.onsuccess = function () { end(g.result || null); db.close(); };
+            g.onerror = function () { end(null); db.close(); };
+          } catch (_) { end(null); }
+        };
+      } catch (_) { end(null); }
+    });
+  }
+  function lastActivity(s) {
+    var log = (s && Array.isArray(s.xpLog)) ? s.xpLog : []; var last = 0;
+    for (var i = log.length - 1; i >= 0 && i >= log.length - 50; i--) { var t = Number(log[i] && log[i].timestamp); if (t > last) last = t; }
+    return last;
+  }
+  function pick(local, idb) {
+    var ok = function (s) { return s && typeof s === 'object' && s.player; };
+    if (!ok(local)) return ok(idb) ? idb : null;
+    if (!ok(idb) || idb._trimmedCopy) return local;
+    if (local._trimmedCopy) return idb;
+    var ls = Number(local._savedAt) > 0, is = Number(idb._savedAt) > 0;
+    if (ls && is) return Number(idb._savedAt) > Number(local._savedAt) ? idb : local;
+    if (ls || is) return local;
+    return lastActivity(local) > lastActivity(idb) ? local : idb;
+  }
+
+  function showSaved(ts) {
+    var d = new Date(ts);
+    var when = (it ? 'il ' : 'on ') + d.toLocaleDateString(it ? 'it-IT' : 'en-GB') + (it ? ' alle ' : ' at ') + d.toLocaleTimeString(it ? 'it-IT' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+    $('saved').textContent = fmt(T.saved, when); $('saved').hidden = false;
+    $('s1').classList.add('done');
+  }
+  function markSaved() {
+    var ts = Date.now();
+    try { localStorage.setItem(SAVED_KEY, String(ts)); } catch (_) {}
+    showSaved(ts);
+  }
+  function fileText() {
+    var out = {};
+    Object.keys(data).forEach(function (k) { if (k !== '_trimmedCopy') out[k] = data[k]; });
+    return JSON.stringify(out, null, 2);
+  }
+  function download() {
+    try {
+      var blob = new Blob([fileText()], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'life-quest-backup.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      markSaved();
+    } catch (_) { alertErr(); }
+  }
+  function alertErr() { $('saved').textContent = T.err; $('saved').style.color = 'var(--warn)'; $('saved').hidden = false; }
+  function save() {
+    // Su telefono il foglio di condivisione permette «Salva in File»: nella web app installata su iPhone lo scaricamento diretto non sempre funziona
+    var file = null;
+    try { file = new File([fileText()], 'life-quest-backup.json', { type: 'application/json' }); } catch (_) {}
+    if (file && navigator.canShare && navigator.share) {
+      var can = false; try { can = navigator.canShare({ files: [file] }); } catch (_) {}
+      if (can) {
+        navigator.share({ files: [file], title: 'life-quest-backup.json' })
+          .then(markSaved)
+          .catch(function (e) { if (!e || e.name !== 'AbortError') { $('download').hidden = false; download(); } else { $('download').hidden = false; } });
+        return;
+      }
+    }
+    download();
+  }
+
+  Promise.resolve().then(function () { return readIdb(); }).then(function (idb) {
+    data = pick(readLocal(), idb);
+    $('reading').hidden = true;
+    if (!data) { $('noData').hidden = false; $('s1').classList.add('done'); return; }
+    $('hasData').hidden = false; $('warn').hidden = false;
+    var p = data.player || {};
+    var name = String(p.name || '').trim();
+    var lvl = Number(p.level) || 1;
+    $('hero').textContent = (p.avatarEmoji && String(p.avatarEmoji).length <= 8 ? p.avatarEmoji + ' ' : '') + (name ? fmt(T.hero, name, lvl) : fmt(T.heroNoName, lvl));
+    $('save').addEventListener('click', save);
+    $('download').addEventListener('click', download);
+    var prev = 0; try { prev = Number(localStorage.getItem(SAVED_KEY)) || 0; } catch (_) {}
+    if (prev) showSaved(prev);
+  });
+
+  // La vecchia web app aveva un service worker: qui lo si spegne (vedi sw.js), così le prossime aperture arrivano dalla rete
+  try {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
