@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Life Quest</title>
+<meta name="description" content="Try Life Quest free on iPhone or Android: the habit tracker RPG where every small thing you do levels up one hero, you.">
+<meta property="og:title" content="Get Life Quest">
+<meta property="og:description" content="Free on the App Store and Google Play. No account, no ads, your data stays on your phone.">
+<meta property="og:image" content="https://geko990.github.io/quest-life/icon.png">
+<meta name="theme-color" content="#140c2c">
+<link rel="icon" href="../icon.png">
+<style>
+  :root { --night: #0d0b1a; --deep: #1c1240; --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.12);
+    --ink: #f4f1ff; --soft: rgba(236,230,255,.74); --lilac: #a78bfa; --gold: #f5c86a; --amber: #f59e0b; --ok: #34d399; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120% 60% at 50% 0%, #3a1c7a 0%, #22124a 40%, #120c26 75%, var(--night) 100%) fixed, var(--night); }
+  main { max-width: 520px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px 48px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: #e9ddff; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 24px rgba(124,58,237,.6); }
+  .lang { color: var(--lilac); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
+  h1 { font-size: 32px; line-height: 1.1; margin: 28px 0 10px; letter-spacing: -.02em; }
+  h1 em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; color: var(--gold); }
+  .sub { color: var(--soft); margin: 0 0 22px; }
+  .inv { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0 0; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(245,200,106,.45); background: rgba(245,200,106,.1); color: var(--gold); font-weight: 700; font-size: 14px; }
+  .stores { display: flex; flex-direction: column; gap: 12px; }
+  a.btn { display: block; text-align: center; text-decoration: none; padding: 13px 16px; border-radius: 14px; font-weight: 700;
+    background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; box-shadow: 0 10px 24px rgba(124,58,237,.35); }
+  a.btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+  .note { font-size: 13px; color: var(--soft); margin: 10px 0 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin: 20px 0 12px; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .card p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+  .url { font-weight: 700; color: var(--gold); word-break: break-all; }
+  footer { margin-top: 28px; text-align: center; color: var(--soft); font-size: 13px; }
+  footer a { color: var(--lilac); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><img src="../icon.png" alt="">Life Quest</div>
+    <button class="lang" id="lang" type="button">Italiano</button>
+  </div>
+
+  <p class="inv" id="inv" hidden></p>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+
+  <div class="stores" id="stores">
+    <a class="btn" data-os="ios" href="https://apps.apple.com/app/id6832272505" data-t="ios"></a>
+    <a class="btn" data-os="android" href="https://play.google.com/store/apps/details?id=com.geko990.lifequest" data-t="and"></a>
+  </div>
+
+  <div class="card" id="desk" hidden>
+    <h2 data-t="desk"></h2>
+    <p><span data-t="deskp"></span> <span class="url">geko990.github.io/quest-life/join</span></p>
+  </div>
+
+  <div class="card">
+    <h2 data-t="chat"></h2><p data-t="chatp"></p>
+    <a class="btn alt" href="https://t.me/+okaFZ2vDCVI4Njhi" data-t="chatb"></a>
+  </div>
+
+  <footer>
+    <p data-t="foot"></p>
+    <p><a href="../privacy.html" data-t="privacy"></a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var T = {
+    en: {
+      title: 'Start your <em>adventure.</em>',
+      sub: 'Life Quest is a habit tracker RPG: every small thing you do levels up one hero, you. Free on iPhone and Android.',
+      ios: 'Download on the App Store', and: 'Get it on Google Play',
+      desk: 'On a computer?', deskp: 'Open this page on your phone:',
+      chat: 'Community chat', chatp: 'Ideas, bugs, questions: tell us everything, every idea helps Life Quest grow.', chatb: 'Join the chat on Telegram',
+      foot: 'Free · no account · your data stays on your phone', privacy: 'Privacy', lang: 'Italiano', htmlLang: 'en',
+      doc: 'Get Life Quest', inv: '✨ {0} invited you'
+    },
+    it: {
+      title: 'Inizia la tua <em>avventura.</em>',
+      sub: 'Life Quest è un gioco di ruolo per le abitudini: ogni piccolo gesto fa crescere un eroe, tu. Gratis su iPhone e Android.',
+      ios: 'Scarica dall’App Store', and: 'Scarica da Google Play',
+      desk: 'Sei al computer?', deskp: 'Apri questa pagina dal telefono:',
+      chat: 'La chat dei Lumi', chatp: 'Idee, errori, domande: raccontaci tutto, ogni idea fa crescere Life Quest.', chatb: 'Entra nella chat su Telegram',
+      foot: 'Gratis · niente account · i dati restano sul tuo telefono', privacy: 'Privacy', lang: 'English', htmlLang: 'it',
+      doc: 'Scarica Life Quest', inv: '✨ Ti ha invitato {0}'
+    }
+  };
+  function get(k) { try { return localStorage.getItem('lq_join_' + k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem('lq_join_' + k, v); } catch (e) {} }
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var q = new URLSearchParams(location.search);
+  var lang = q.get('lang') || get('lang') || ((navigator.language || 'en').toLowerCase().indexOf('it') === 0 ? 'it' : 'en');
+  if (!T[lang]) lang = 'en';
+  var os = q.get('os') || (isIOS ? 'ios' : isAndroid ? 'android' : 'ios');
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.doc;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.innerHTML = t[el.getAttribute('data-t')]; });
+    // chi ha regalato l'invito (cartolina del congedo di Taccuino, ?da=Nome): solo testo, mai HTML
+    var by = (q.get('da') || '').trim().slice(0, 24), inv = document.getElementById('inv');
+    if (by) { inv.textContent = t.inv.replace('{0}', by); inv.hidden = false; } else inv.hidden = true;
+    document.getElementById('lang').textContent = t.lang;
+  }
+  document.getElementById('lang').addEventListener('click', function () { lang = lang === 'it' ? 'en' : 'it'; put('lang', lang); render(); });
+  // lo store del telefono per primo; l'altro resta sotto, più discreto
+  var first = document.querySelector('[data-os="' + os + '"]') || document.querySelector('[data-os="ios"]');
+  document.getElementById('stores').prepend(first);
+  document.querySelectorAll('[data-os]').forEach(function (a) { a.classList.toggle('alt', a !== first); });
+  if (!isIOS && !isAndroid) document.getElementById('desk').hidden = false;
+
+  render();
+})();
+</script>
+</body>
+</html>
